@@ -25,6 +25,13 @@ function main(config) {
       type: "select",
       proxies: hkNames.length > 0 ? ["香港-自动测速", ...allNames] : allNames
     },
+
+    {
+      name: "AI",
+      type: "select",
+      proxies: aiNames.length > 0 ? ["AI-自动测速", ...aiNames] : allNames
+    },
+    
     {
       name: "香港-自动测速",
       type: "url-test",
@@ -33,11 +40,7 @@ function main(config) {
       tolerance: 50,
       proxies: hkNames.length > 0 ? hkNames : allNames
     },
-    {
-      name: "AI",
-      type: "select",
-      proxies: aiNames.length > 0 ? ["AI-自动测速", ...aiNames] : allNames
-    },
+
     {
       name: "AI-自动测速",
       type: "url-test",
@@ -46,6 +49,7 @@ function main(config) {
       tolerance: 50,
       proxies: aiNames.length > 0 ? aiNames : allNames
     }
+    
   ];
 
   // 3. 配置远程规则集
