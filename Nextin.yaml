@@ -13,7 +13,23 @@ proxy-groups:
     proxies:
       - "所有节点-自动测速"
       - "香港-自动测速"
-      - "DIRECT"
+      - "AI-自动测速"
+
+  - name: "AI"
+    type: select
+    include-all-proxies: true
+    filter: "(?i)日本|台湾|新加坡|JP|TW|SG|狮城|🇯🇵|🇹🇼|🇸🇬"
+    exclude-filter: "(?i)(倍率|剩余|到期|官网|流量|3x|5x|Traffic|Expire)"
+    proxies:
+      - "AI-自动测速"
+
+  - name: "Spotify"
+    type: select
+    include-all-proxies: true
+    filter: "(?i)香港|🇭🇰"
+    exclude-filter: "(?i)(倍率|剩余|到期|官网|流量|3x|5x|Traffic|Expire)"
+    proxies:
+      - "香港-自动测速"
 
   - name: "所有节点-自动测速"
     type: url-test
@@ -33,14 +49,6 @@ proxy-groups:
     filter: "(?i)香港|HK|🇭🇰"
     exclude-filter: "(?i)(倍率|剩余|到期|官网|流量|3x|5x|Traffic|Expire)"
 
-  - name: "AI"
-    type: select
-    include-all-proxies: true
-    filter: "(?i)日本|台湾|新加坡|JP|TW|SG|狮城|🇯🇵|🇹🇼|🇸🇬"
-    exclude-filter: "(?i)(倍率|剩余|到期|官网|流量|3x|5x|Traffic|Expire)"
-    proxies:
-      - "AI-自动测速"
-
   - name: "AI-自动测速"
     type: url-test
     url: "https://cp.cloudflare.com/generate_204"
@@ -49,13 +57,6 @@ proxy-groups:
     include-all-proxies: true
     filter: "(?i)日本|台湾|新加坡|JP|TW|SG|狮城|🇯🇵|🇹🇼|🇸🇬"
     exclude-filter: "(?i)(倍率|剩余|到期|官网|流量|3x|5x|Traffic|Expire)"
-
-  - name: "Spotify"
-    type: select
-    proxies:
-      - "香港-自动测速"
-      - "节点选择"
-
 
 rule-providers:
   openai:
