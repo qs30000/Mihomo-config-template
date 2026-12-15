@@ -91,11 +91,11 @@ rules:
   - DOMAIN-KEYWORD,github,节点选择
   - DOMAIN-SUFFIX,jsdelivr.net,节点选择
 
-  # 2. Spotify 专项
-  - RULE-SET,spotify,Spotify
-
-  # 3. Chatgpt 专项
+  # 2. Chatgpt 专项
   - RULE-SET,openai,AI
+  
+  # 3. Spotify 专项
+  - RULE-SET,spotify,Spotify
 
   # 4. 国内域名与 IP 直连
   - GEOSITE,CN,DIRECT
