@@ -11,10 +11,10 @@ proxy-groups:
     filter: "(?i)香港|日本|台湾|新加坡|HK|JP|TW|SG|狮城|🇭🇰|🇯🇵|🇹🇼|🇸🇬"
     exclude-filter: "(?i)(倍率|剩余|到期|官网|流量|3x|5x|Traffic|Expire)"
     proxies:
-      - "所有节点-自动测速"
+#      - "所有节点-自动测速"
       - "香港-自动测速"
       - "日本-自动测速"
-     # - "AI-自动测速"
+#      - "AI-自动测速"
 
   - name: "AI"
     type: select
@@ -33,14 +33,14 @@ proxy-groups:
     proxies:
       - "香港-自动测速"
 
-  - name: "所有节点-自动测速"
-    type: url-test
-    url: "https://cp.cloudflare.com/generate_204"
-    interval: 300
-    tolerance: 50
-    include-all-proxies: true
-    filter: "(?i)香港|日本|台湾|新加坡|HK|JP|TW|SG|狮城|🇭🇰|🇯🇵|🇹🇼|🇸🇬"
-    exclude-filter: "(?i)(倍率|剩余|到期|官网|流量|3x|5x|Traffic|Expire)"
+#  - name: "所有节点-自动测速"
+#    type: url-test
+#    url: "https://cp.cloudflare.com/generate_204"
+#    interval: 300
+#    tolerance: 50
+#    include-all-proxies: true
+#    filter: "(?i)香港|日本|台湾|新加坡|HK|JP|TW|SG|狮城|🇭🇰|🇯🇵|🇹🇼|🇸🇬"
+#    exclude-filter: "(?i)(倍率|剩余|到期|官网|流量|3x|5x|Traffic|Expire)"
 
   - name: "香港-自动测速"
     type: url-test
