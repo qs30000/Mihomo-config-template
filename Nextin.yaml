@@ -13,6 +13,7 @@ proxy-groups:
     proxies:
       - "所有节点-自动测速"
       - "香港-自动测速"
+      - "日本-自动测速"
       - "AI-自动测速"
 
   - name: "AI"
@@ -22,6 +23,7 @@ proxy-groups:
     exclude-filter: "(?i)(倍率|剩余|到期|官网|流量|3x|5x|Traffic|Expire)"
     proxies:
       - "AI-自动测速"
+      - "日本-自动测速"
 
   - name: "Spotify"
     type: select
@@ -47,6 +49,15 @@ proxy-groups:
     tolerance: 50
     include-all-proxies: true
     filter: "(?i)香港|HK|🇭🇰"
+    exclude-filter: "(?i)(倍率|剩余|到期|官网|流量|3x|5x|Traffic|Expire)"
+
+  - name: "日本-自动测速"
+    type: url-test
+    url: "https://cp.cloudflare.com/generate_204"
+    interval: 300
+    tolerance: 50
+    include-all-proxies: true
+    filter: "(?i)日本|JP|🇯🇵"
     exclude-filter: "(?i)(倍率|剩余|到期|官网|流量|3x|5x|Traffic|Expire)"
 
   - name: "AI-自动测速"
