@@ -1,7 +1,8 @@
 function main(config) {
-  // 1. 筛选有效节点
+  // 1. 筛选有效节点（保留港日台新，剔除倍率/到期/流量提示等无效节点）
   const generalRegex = /香港|日本|台湾|新加坡|HK|JP|TW|SG|狮城|🇭🇰|🇯🇵|🇹🇼|🇸🇬/i;
   const hkRegex = /香港|HK|🇭🇰/i;
+  const jpRegex = /日本|JP|🇯🇵/i;
   const aiRegex = /日本|台湾|新加坡|JP|TW|SG|狮城|🇯🇵|🇹🇼|🇸🇬/i;
   const excludeRegex = /倍率|剩余|到期|官网|流量|3x|5x|Traffic|Expire/i;
 
@@ -14,24 +15,43 @@ function main(config) {
   const hkNames = validProxies
     .filter((p) => hkRegex.test(p.name))
     .map((p) => p.name);
+  const jpNames = validProxies
+    .filter((p) => jpRegex.test(p.name))
+    .map((p) => p.name);
   const aiNames = validProxies
     .filter((p) => aiRegex.test(p.name))
     .map((p) => p.name);
 
-  // 2. 建立策略组
+  // 2. 建立策略组（对齐最新模板结构）
   config["proxy-groups"] = [
     {
       name: "节点选择",
       type: "select",
-      proxies: hkNames.length > 0 ? ["香港-自动测速", ...allNames] : allNames
+      proxies: [
+        "所有节点-自动测速",
+        "香港-自动测速",
+        "日本-自动测速",
+        "AI-自动测速",
+        ...(allNames.length > 0 ? allNames : ["DIRECT"])
+      ]
     },
-
     {
       name: "AI",
       type: "select",
-      proxies: aiNames.length > 0 ? ["AI-自动测速", ...aiNames] : allNames
+      proxies: [
+        "AI-自动测速",
+        "日本-自动测速",
+        ...(aiNames.length > 0 ? aiNames : allNames)
+      ]
     },
-    
+    {
+      name: "所有节点-自动测速",
+      type: "url-test",
+      url: "https://cp.cloudflare.com/generate_204",
+      interval: 300,
+      tolerance: 50,
+      proxies: allNames.length > 0 ? allNames : ["DIRECT"]
+    },
     {
       name: "香港-自动测速",
       type: "url-test",
@@ -40,7 +60,14 @@ function main(config) {
       tolerance: 50,
       proxies: hkNames.length > 0 ? hkNames : allNames
     },
-
+    {
+      name: "日本-自动测速",
+      type: "url-test",
+      url: "https://cp.cloudflare.com/generate_204",
+      interval: 300,
+      tolerance: 50,
+      proxies: jpNames.length > 0 ? jpNames : allNames
+    },
     {
       name: "AI-自动测速",
       type: "url-test",
@@ -49,7 +76,6 @@ function main(config) {
       tolerance: 50,
       proxies: aiNames.length > 0 ? aiNames : allNames
     }
-    
   ];
 
   // 3. 配置远程规则集
