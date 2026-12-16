@@ -36,7 +36,7 @@ proxy-groups:
 #  - name: "所有节点-自动测速"
 #    type: url-test
 #    url: "https://cp.cloudflare.com/generate_204"
-#    interval: 300
+#    interval: 600
 #    tolerance: 50
 #    include-all-proxies: true
 #    filter: "(?i)香港|日本|台湾|新加坡|HK|JP|TW|SG|狮城|🇭🇰|🇯🇵|🇹🇼|🇸🇬"
@@ -45,7 +45,7 @@ proxy-groups:
   - name: "香港-自动测速"
     type: url-test
     url: "https://cp.cloudflare.com/generate_204"
-    interval: 300
+    interval: 600
     tolerance: 50
     include-all-proxies: true
     filter: "(?i)香港|HK|🇭🇰"
@@ -54,7 +54,7 @@ proxy-groups:
   - name: "日本-自动测速"
     type: url-test
     url: "https://cp.cloudflare.com/generate_204"
-    interval: 300
+    interval: 600
     tolerance: 50
     include-all-proxies: true
     filter: "(?i)日本|JP|🇯🇵"
@@ -63,7 +63,7 @@ proxy-groups:
 #  - name: "AI-自动测速"
 #    type: url-test
 #    url: "https://cp.cloudflare.com/generate_204"
-#    interval: 300
+#    interval: 600
 #    tolerance: 50
 #    include-all-proxies: true
 #    filter: "(?i)日本|台湾|新加坡|JP|TW|SG|狮城|🇯🇵|🇹🇼|🇸🇬"
