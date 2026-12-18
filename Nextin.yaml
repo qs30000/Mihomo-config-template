@@ -78,6 +78,14 @@ rule-providers:
     path: ./ruleset/openai.mrs
     interval: 86400
 
+  gemini: 
+    type: http
+    behavior: domain
+    format: mrs
+    url: "https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/google-gemini.mrs"
+    path: ./ruleset/google-gemini.mrs
+    interval: 86400
+
   spotify:
     type: http
     behavior: domain
@@ -91,8 +99,9 @@ rules:
   - DOMAIN-KEYWORD,github,节点选择
   - DOMAIN-SUFFIX,jsdelivr.net,节点选择
 
-  # 2. Chatgpt 专项
+  # 2. AI 专项
   - RULE-SET,openai,AI
+  - RULE-SET,gemini,AI  
   
   # 3. Spotify 专项
   - RULE-SET,spotify,Spotify
