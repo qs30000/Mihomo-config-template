@@ -96,6 +96,14 @@ function main(config) {
       path: "./ruleset/openai.mrs",
       interval: 86400
     },
+    gemini: {
+      type: "http",
+      behavior: "domain",
+      format: "mrs",
+      url: "https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/google-gemini.mrs",
+      path: "./ruleset/google-gemini.mrs",
+      interval: 86400
+    },
     spotify: {
       type: "http",
       behavior: "domain",
@@ -115,9 +123,10 @@ function main(config) {
     // 2. Spotify 专项
     "RULE-SET,spotify,Spotify",
 
-    // 3. ChatGPT 专项
+    // 3. AI 专项
     "RULE-SET,openai,AI",
-
+    "RULE-SET,gemini,AI",
+    
     // 4. 国内域名与 IP 直连
     "GEOSITE,CN,DIRECT",
     "GEOIP,LAN,DIRECT",
