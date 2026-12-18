@@ -22,7 +22,7 @@ function main(config) {
     .filter((p) => aiRegex.test(p.name))
     .map((p) => p.name);
 
-  // 2. 建立策略组（对齐最新模板结构）
+  // 2. 建立策略组
   config["proxy-groups"] = [
     {
       name: "节点选择",
@@ -98,7 +98,7 @@ function main(config) {
     }
   };
   
-  // 4. 分流规则（对齐最新模板顺序）
+  // 4. 分流规则
   config["rules"] = [
     // 1. 核心基础设施
     "DOMAIN-KEYWORD,github,节点选择",
