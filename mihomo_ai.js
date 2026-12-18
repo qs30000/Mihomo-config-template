@@ -97,19 +97,23 @@ function main(config) {
       interval: 86400
     }
   };
-
-  // 4. 分流规则（Windows 纯浏览器插件模式可去掉中间 3 条 CN/LAN 直连规则）
+  
+  // 4. 分流规则（对齐最新模板顺序）
   config["rules"] = [
+    // 1. 核心基础设施
     "DOMAIN-KEYWORD,github,节点选择",
     "DOMAIN-SUFFIX,jsdelivr.net,节点选择",
 
+    // 2. AI 专项
     "RULE-SET,openai,AI",
     "RULE-SET,gemini,AI",
     
+    // 3. 国内域名与 IP 直连
     "GEOSITE,CN,DIRECT",
     "GEOIP,LAN,DIRECT",
     "GEOIP,CN,DIRECT",
 
+    // 4. 兜底规则
     "MATCH,节点选择"
   ];
 
